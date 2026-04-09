@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MacroMuse</title>
+    <meta name="theme-color" content="#f8fbff" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="page-shell">
+      <header class="hero reveal">
+        <nav class="topbar glass-panel">
+          <div class="brand-lockup">
+            <span class="brand-mark">M</span>
+            <div>
+              <p class="eyebrow">Nutrition Intelligence</p>
+              <h1>MacroMuse</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <span class="status-pill">Live macro dashboard</span>
+            <button id="premiumToggle" class="ghost-button" type="button">
+              Unlock Premium
+            </button>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Built for intention</p>
+            <h2>Track your nutrition with the calm, polished feel of a premium wellness app.</h2>
+            <p class="hero-text">
+              Stay aligned on calories, protein, carbs, and fats with free meals and recipes, then upgrade for premium scanning and AI macro goals tailored to your body and target.
+            </p>
+
+            <div class="hero-actions">
+              <button id="heroSubscribeButton" class="primary-button" type="button">Start Premium</button>
+              <div class="hero-note">
+                <strong>$2.99/month</strong>
+                <span>Premium scanning and AI goal planning based on height, weight, and target.</span>
+              </div>
+            </div>
+
+            <div class="hero-pills">
+              <span>Smooth daily tracking</span>
+              <span>Adaptive goals</span>
+              <span>Recipe intelligence</span>
+              <span>Elegant motion</span>
+            </div>
+          </div>
+
+          <aside class="hero-stage glass-panel reveal">
+            <div class="stage-topline">
+              <div>
+                <p class="eyebrow">Today</p>
+                <h3>Your targets in motion</h3>
+              </div>
+              <span class="stage-badge">Synced locally</span>
+            </div>
+
+            <div class="summary-metrics" id="summaryMetrics"></div>
+
+            <div class="stage-footer">
+              <div>
+                <p class="eyebrow">Adaptive coaching</p>
+                <p class="footer-copy">The premium plan reshapes meals around your selected goal and diet style.</p>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </header>
+
+      <section class="feature-ribbon reveal">
+        <article class="ribbon-card glass-panel">
+          <p class="eyebrow">Precision</p>
+          <strong>Nutrition totals update instantly as meals are logged.</strong>
+        </article>
+        <article class="ribbon-card glass-panel">
+          <p class="eyebrow">Clarity</p>
+          <strong>Cleaner daily progress that focuses on what to eat next.</strong>
+        </article>
+        <article class="ribbon-card glass-panel">
+          <p class="eyebrow">Premium</p>
+          <strong>Generate smarter macro goals and scan packaged foods instantly.</strong>
+        </article>
+      </section>
+
+      <section class="tab-bar glass-panel reveal" id="tabBar">
+        <button class="tab-button active" data-tab="dashboard" type="button">Dashboard</button>
+        <button class="tab-button" data-tab="goals" type="button">Goals</button>
+        <button class="tab-button" data-tab="log" type="button">Food Log</button>
+        <button class="tab-button" data-tab="scanner" type="button">Scanner</button>
+        <button class="tab-button" data-tab="meals" type="button">Meals</button>
+      </section>
+
+      <main class="tab-panels">
+        <section class="panel glass-panel reveal tab-panel active" data-panel="dashboard">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h3>Your day at a glance</h3>
+            </div>
+            <span class="section-tag">Live progress</span>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <p class="eyebrow">Daily focus</p>
+              <strong id="dashboardFocus">Build consistency one meal at a time.</strong>
+              <p class="dashboard-copy" id="dashboardCopy">
+                Track your meals, then use Premium if you want AI-generated goals and packaged food scanning.
+              </p>
+            </div>
+            <div class="dashboard-card">
+              <p class="eyebrow">Premium</p>
+              <strong>AI goals + scanner</strong>
+              <p class="dashboard-copy">$2.99/month unlocks body-based macro targets and packaged item scanning.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel glass-panel reveal tab-panel" data-panel="goals">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Goal engine</p>
+              <h3>Premium AI macro goals</h3>
+            </div>
+            <span class="section-tag">$2.99/month</span>
+          </div>
+
+          <form id="goalForm" class="goal-form">
+            <label>
+              Goal
+              <select id="goalSelect">
+                <option value="fat-loss">Fat loss</option>
+                <option value="maintain">Maintain</option>
+                <option value="muscle-gain">Muscle gain</option>
+                <option value="performance">Performance</option>
+              </select>
+            </label>
+            <label>
+              Diet style
+              <select id="dietSelect">
+                <option value="balanced">Balanced</option>
+                <option value="high-protein">High protein</option>
+                <option value="keto">Keto</option>
+                <option value="vegan">Vegan</option>
+                <option value="mediterranean">Mediterranean</option>
+              </select>
+            </label>
+            <label>
+              Height (cm)
+              <input id="heightInput" type="number" min="120" step="1" required />
+            </label>
+            <label>
+              Weight (lb)
+              <input id="weightInput" type="number" min="70" step="1" required />
+            </label>
+            <div class="goal-preview full-span" id="goalPreview"></div>
+            <button class="primary-button full-button" type="submit">Generate Macro Plan</button>
+          </form>
+        </section>
+
+        <section class="panel glass-panel reveal tab-panel" data-panel="log">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Food log</p>
+              <h3>Add meals as you go</h3>
+            </div>
+            <span class="section-tag">Realtime totals</span>
+          </div>
+
+          <form id="entryForm" class="entry-form">
+            <label class="full-span">
+              Meal name
+              <input id="mealName" type="text" placeholder="Salmon rice bowl" required />
+            </label>
+            <label>
+              Calories
+              <input id="mealCalories" type="number" min="0" step="1" required />
+            </label>
+            <label>
+              Protein
+              <input id="mealProtein" type="number" min="0" step="1" required />
+            </label>
+            <label>
+              Carbs
+              <input id="mealCarbs" type="number" min="0" step="1" required />
+            </label>
+            <label>
+              Fat
+              <input id="mealFat" type="number" min="0" step="1" required />
+            </label>
+            <button class="primary-button full-button" type="submit">Add Entry</button>
+          </form>
+
+          <div id="entryList" class="entry-list"></div>
+        </section>
+
+        <section class="panel glass-panel reveal tab-panel" data-panel="scanner">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Scanner</p>
+              <h3>Premium item scanning</h3>
+            </div>
+            <span class="section-tag">$2.99/month</span>
+          </div>
+
+          <form id="scanForm" class="scan-form">
+            <label class="full-span">
+              Barcode or product name
+              <input
+                id="scanInput"
+                type="text"
+                placeholder="Try 049000028911 or Fairlife Protein Shake"
+                required
+              />
+            </label>
+            <button class="primary-button" type="submit">Scan Item</button>
+          </form>
+
+          <div class="scanner-note">
+            Premium scanning uses a built-in food database demo. It can instantly fill macros for common products and can be replaced with a real barcode API later.
+          </div>
+
+          <div id="scanResult" class="scan-result"></div>
+        </section>
+
+        <section class="panel premium-panel glass-panel reveal tab-panel" data-panel="meals">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Free meals</p>
+              <h3>Meals and recipes for everyone</h3>
+            </div>
+            <div class="price-badge">Included free</div>
+          </div>
+
+          <div class="premium-highlight">
+            <div>
+              <p class="eyebrow">What you get</p>
+              <p id="premiumCallout" class="premium-copy">
+                Full-day meal plans and recipe ideas are free for every user.
+              </p>
+            </div>
+            <button id="subscribeButton" class="primary-button" type="button">Unlock Premium</button>
+          </div>
+
+          <div class="premium-meta">
+            <span>Breakfast, lunch, dinner, and snack guidance</span>
+            <span>Diet-specific recipe ideas</span>
+            <span>No subscription needed for meals</span>
+          </div>
+
+          <div class="meal-plan" id="mealPlan"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="entryTemplate">
+      <article class="entry-card reveal-card">
+        <div>
+          <h4 class="entry-title"></h4>
+          <p class="entry-macros"></p>
+        </div>
+        <button class="icon-button" type="button">Remove</button>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

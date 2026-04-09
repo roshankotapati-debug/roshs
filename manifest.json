@@ -1,0 +1,17 @@
+{
+  "name": "MacroMuse",
+  "short_name": "MacroMuse",
+  "description": "Track macros, scan foods, and unlock personalized meal plans.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fbff",
+  "theme_color": "#f8fbff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

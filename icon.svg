@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MacroMuse icon">
+  <defs>
+    <linearGradient id="brand" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#4cc9ff" />
+      <stop offset="55%" stop-color="#0a84ff" />
+      <stop offset="100%" stop-color="#0058b6" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#brand)" />
+  <rect x="68" y="90" width="376" height="332" rx="78" fill="rgba(255,255,255,0.16)" />
+  <path
+    d="M138 352V160h58l60 98 60-98h58v192h-54V246l-45 74h-38l-45-74v106z"
+    fill="#ffffff"
+  />
+</svg>
